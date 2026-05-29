@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indez Payway — Business & Market Onboarding</title>
+  <meta name="description" content="Una herramienta para que cada nueva incorporación entienda el negocio, el ecosistema fintech y el mercado desde el primer día." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pw-dark:        #0D2B4E;
+      --pw-mid:         #1A4A7A;
+      --pw-accent:      #00B67A;
+      --pw-accent-dim:  #009B68;
+      --pw-light-green: #E6F9F1;
+      --pw-soft:        #F4F7FB;
+      --pw-text:        #1C2B3A;
+      --pw-muted:       #5A7089;
+      --pw-border:      #D8E5F0;
+      --pw-white:       #FFFFFF;
+      --font-serif:     'DM Serif Display', Georgia, serif;
+      --font-sans:      'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--pw-text);
+      background: var(--pw-soft);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(13,43,78,0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-inner {
+      max-width: 1080px; margin: 0 auto;
+      padding: 0 32px;
+      height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .nav-logo span { color: var(--pw-accent); }
+    .nav-links {
+      display: flex; gap: 8px; list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: color 0.15s, background 0.15s;
+    }
+    .nav-links a:hover {
+      color: #fff;
+      background: rgba(255,255,255,0.08);
+    }
+
+    /* LAYOUT */
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+    section { padding: 80px 0; }
+
+    /* HERO */
+    .hero {
+      background: var(--pw-dark);
+      padding: 100px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--pw-accent);
+      opacity: 0.06;
+      pointer-events: none;
+    }
+    .hero-bg-circle.c1 { width: 600px; height: 600px; top: -200px; right: -100px; }
+    .hero-bg-circle.c2 { width: 300px; height: 300px; bottom: -100px; left: 5%; }
+    .hero-inner {
+      position: relative; z-index: 1;
+      max-width: 680px;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,182,122,0.15);
+      border: 1px solid rgba(0,182,122,0.3);
+      color: #5CE8B4;
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 100px;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(36px, 5vw, 56px);
+      line-height: 1.1;
+      color: #fff;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 em { font-style: italic; color: #5CE8B4; }
+    .hero p {
+      font-size: 17px; font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      max-width: 520px; margin-bottom: 40px; line-height: 1.75;
+    }
+    .hero-cta {
+      display: flex; gap: 12px; flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 24px; border-radius: 10px;
+      font-family: var(--font-sans); font-size: 14px; font-weight: 600;
+      text-decoration: none; cursor: pointer;
+      transition: all 0.18s; border: none;
+    }
+    .btn-green {
+      background: var(--pw-accent); color: #fff;
+    }
+    .btn-green:hover { background: var(--pw-accent-dim); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: rgba(255,255,255,0.75);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .btn-outline:hover {
+      border-color: rgba(255,255,255,0.5);
+      color: #fff;
+    }
+    .hero-stats {
+      display: flex; gap: 40px; flex-wrap: wrap;
+      margin-top: 60px; padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .stat-item { }
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 32px; color: #fff; line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-num span { color: var(--pw-accent); }
+    .stat-label { font-size: 13px; color: rgba(255,255,255,0.45); }
+
+    /* SECTION LABELS */
+    .section-label {
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--pw-accent);
+      margin-bottom: 12px;
+    }
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3vw, 36px);
+      color: var(--pw-dark);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+    .section-sub {
+      font-size: 16px; font-weight: 300;
+      color: var(--pw-muted);
+      max-width: 540px; line-height: 1.75;
+    }
+
+    /* PROBLEM SECTION */
+    .problem { background: var(--pw-white); }
+    .problem-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+      align-items: center; margin-top: 56px;
+    }
+    .versus-list { display: flex; flex-direction: column; gap: 12px; }
+    .versus-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 18px; border-radius: 12px;
+      font-size: 14px; font-weight: 500;
+    }
+    .versus-item.no {
+      background: #FEF2F2;
+      color: #A32D2D;
+      border: 1px solid #F7C1C1;
+    }
+    .versus-item.yes {
+      background: var(--pw-light-green);
+      color: #0F6E56;
+      border: 1px solid #9FE1CB;
+    }
+    .versus-item i { font-size: 18px; flex-shrink: 0; }
+    .problem-quote {
+      background: var(--pw-soft);
+      border-radius: 16px; padding: 36px;
+      border-left: 4px solid var(--pw-accent);
+    }
+    .problem-quote blockquote {
+      font-family: var(--font-serif);
+      font-size: 22px; font-style: italic;
+      color: var(--pw-dark); line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .problem-quote cite {
+      font-size: 13px; color: var(--pw-muted); font-style: normal;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .cite-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--pw-accent); display: inline-block;
+    }
+
+    /* MODULES */
+    .modules { background: var(--pw-soft); }
+    .modules-header { margin-bottom: 56px; }
+    .modules-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    }
+    .module-card {
+      background: var(--pw-white);
+      border: 1px solid var(--pw-border);
+      border-radius: 16px; padding: 28px;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .module-card:hover {
+      border-color: #90B8D8;
+      transform: translateY(-3px);
+    }
+    .module-card.bonus {
+      border-style: dashed;
+      border-color: #B5D4F4;
+      background: #F8FBFF;
+    }
+    .module-num {
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--pw-accent);
+      margin-bottom: 16px;
+    }
+    .module-card.bonus .module-num { color: #185FA5; }
+    .module-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: var(--pw-light-green);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+    }
+    .module-icon i { color: var(--pw-accent); font-size: 22px; }
+    .module-card.bonus .module-icon { background: #E6F1FB; }
+    .module-card.bonus .module-icon i { color: #185FA5; }
+    .module-card h3 {
+      font-size: 16px; font-weight: 600;
+      color: var(--pw-dark); margin-bottom: 10px; line-height: 1.3;
+    }
+    .module-card p {
+      font-size: 13px; color: var(--pw-muted); line-height: 1.65;
+    }
+    .module-tags {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px;
+    }
+    .tag-chip {
+      font-size: 11px; font-weight: 500;
+      padding: 3px 10px; border-radius: 100px;
+      background: var(--pw-soft);
+      color: var(--pw-muted);
+      border: 1px solid var(--pw-border);
+    }
+
+    /* TIMELINE */
+    .timeline-section { background: var(--pw-white); }
+    .timeline-wrap {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+      align-items: start; margin-top: 56px;
+    }
+    .tl { position: relative; padding-left: 32px; }
+    .tl::before {
+      content: ''; position: absolute;
+      left: 11px; top: 12px; bottom: 12px;
+      width: 2px; background: var(--pw-border);
+    }
+    .tl-item { position: relative; margin-bottom: 32px; }
+    .tl-item:last-child { margin-bottom: 0; }
+    .tl-dot {
+      position: absolute; left: -28px; top: 6px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--pw-accent);
+      border: 3px solid var(--pw-white);
+      outline: 2px solid var(--pw-border);
+    }
+    .tl-week {
+      display: inline-block;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.07em; text-transform: uppercase;
+      color: var(--pw-accent);
+      background: var(--pw-light-green);
+      padding: 3px 10px; border-radius: 100px;
+      margin-bottom: 8px;
+    }
+    .tl-item h4 {
+      font-size: 16px; font-weight: 600;
+      color: var(--pw-dark); margin-bottom: 6px;
+    }
+    .tl-item p { font-size: 14px; color: var(--pw-muted); line-height: 1.65; }
+    .why-box {
+      background: var(--pw-dark);
+      border-radius: 20px; padding: 40px;
+      position: sticky; top: 80px;
+    }
+    .why-box h3 {
+      font-family: var(--font-serif);
+      font-size: 24px; color: #fff; margin-bottom: 16px; line-height: 1.3;
+    }
+    .why-box p {
+      font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.75; margin-bottom: 24px;
+    }
+    .ref-logos {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px;
+    }
+    .ref-logo {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.6);
+      font-size: 12px; font-weight: 600;
+      padding: 6px 14px; border-radius: 8px;
+    }
+
+    /* CTA */
+    .cta-section {
+      background: linear-gradient(135deg, var(--pw-dark) 0%, #0A3D6B 100%);
+      text-align: center; padding: 100px 0;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: ''; position: absolute;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: var(--pw-accent); opacity: 0.05;
+      top: -150px; left: 50%; transform: translateX(-50%);
+    }
+    .cta-section h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 4vw, 44px);
+      color: #fff; margin-bottom: 16px;
+    }
+    .cta-section h2 em { font-style: italic; color: #5CE8B4; }
+    .cta-section p {
+      font-size: 16px; font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 36px; line-height: 1.7;
+    }
+    .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* FOOTER */
+    footer {
+      background: #091E38;
+      padding: 32px 0;
+      text-align: center;
+    }
+    footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
+    footer span { color: rgba(255,255,255,0.15); margin: 0 8px; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      section { padding: 60px 0; }
+      .container { padding: 0 20px; }
+      .problem-grid,
+      .modules-grid,
+      .timeline-wrap { grid-template-columns: 1fr; gap: 32px; }
+      .hero-stats { gap: 28px; }
+      .why-box { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">indez<span>payway</span></a>
+      <ul class="nav-links">
+        <li><a href="#problema">El problema</a></li>
+        <li><a href="#modulos">Módulos</a></li>
+        <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-circle c1"></div>
+    <div class="hero-bg-circle c2"></div>
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-tag">
+          <i class="ti ti-bolt" aria-hidden="true"></i>
+          Propuesta Talent · Payway 2026
+        </div>
+        <h1>Business &amp; Market<br><em>Onboarding</em></h1>
+        <p>
+          Una herramienta para que cada nueva incorporación entienda el negocio, el ecosistema fintech y el mercado desde el primer día.
+        </p>
+        <div class="hero-cta">
+          <a href="#modulos" class="btn btn-green">
+            <i class="ti ti-layout-grid" aria-hidden="true"></i>
+            Ver módulos
+          </a>
+          <a href="#proceso" class="btn btn-outline">
+            <i class="ti ti-calendar" aria-hidden="true"></i>
+            Ver proceso
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">5<span>+</span></div>
+            <div class="stat-label">módulos de contenido</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">4</div>
+            <div class="stat-label">semanas de desarrollo</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">∞</div>
+            <div class="stat-label">actualización continua</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEMA -->
+  <section class="problem" id="problema">
+    <div class="container">
+      <p class="section-label">El problema que resolvemos</p>
+      <h2 class="section-heading">No es un onboarding de<br>bienvenida. Es una brújula.</h2>
+      <p class="section-sub">Las nuevas incorporaciones llegan con talento pero sin contexto. Un onboarding institucional clásico no alcanza para entender cómo funciona el ecosistema de pagos.</p>
+
+      <div class="problem-grid">
+        <div class="versus-list">
+          <div class="versus-item no">
+            <i class="ti ti-x" aria-hidden="true"></i>
+            No es un manual de bienvenida institucional
+          </div>
+          <div class="versus-item no">
+            <i class="ti ti-x" aria-hidden="true"></i>
+            No es solo cultura y valores internos
+          </div>
+          <div class="versus-item no">
+            <i class="ti ti-x" aria-hidden="true"></i>
+            No es un tour por las áreas de la empresa
+          </div>
+          <div class="versus-item yes">
+            <i class="ti ti-check" aria-hidden="true"></i>
+            Sí es contexto estratégico del negocio
+          </div>
+          <div class="versus-item yes">
+            <i class="ti ti-check" aria-hidden="true"></i>
+            Sí es inteligencia de mercado actualizada
+          </div>
+          <div class="versus-item yes">
+            <i class="ti ti-check" aria-hidden="true"></i>
+            Sí es visión de industria fintech/payments
+          </div>
+        </div>
+        <div class="problem-quote">
+          <blockquote>
+            "Quiénes somos, a qué jugamos y en qué campo. Eso es lo que necesita entender alguien que recién empieza."
+          </blockquote>
+          <cite>
+            <span class="cite-dot"></span>
+            Enfoque del proyecto · Equipo Talent Payway
+          </cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÓDULOS -->
+  <section class="modules" id="modulos">
+    <div class="container">
+      <div class="modules-header">
+        <p class="section-label">Contenido propuesto</p>
+        <h2 class="section-heading">5 módulos + 1 bonus</h2>
+        <p class="section-sub">Cada módulo responde una pregunta clave que toda persona que ingresa a Payway debería poder contestar al final de su primera semana.</p>
+      </div>
+      <div class="modules-grid">
+
+        <div class="module-card">
+          <div class="module-num">MÓDULO 01</div>
+          <div class="module-icon"><i class="ti ti-building-bank" aria-hidden="true"></i></div>
+          <h3>El ecosistema de pagos en Argentina</h3>
+          <p>Cómo funciona la cadena de valor: adquirentes, emisores, redes, reguladores. El lugar de Payway en el tablero.</p>
+          <div class="module-tags">
+            <span class="tag-chip">Cadena de valor</span>
+            <span class="tag-chip">Actores clave</span>
+            <span class="tag-chip">Regulación</span>
+          </div>
+        </div>
+
+        <div class="module-card">
+          <div class="module-num">MÓDULO 02</div>
+          <div class="module-icon"><i class="ti ti-users" aria-hidden="true"></i></div>
+          <h3>Comportamiento de usuarios y comercios</h3>
+          <p>Quiénes son los clientes, cómo pagan, qué esperan. Datos de uso y tendencias de adopción digital.</p>
+          <div class="module-tags">
+            <span class="tag-chip">UX financiero</span>
+            <span class="tag-chip">Datos de uso</span>
+            <span class="tag-chip">Segmentos</span>
+          </div>
+        </div>
+
+        <div class="module-card">
+          <div class="module-num">MÓDULO 03</div>
+          <div class="module-icon"><i class="ti ti-radar" aria-hidden="true"></i></div>
+          <h3>El mapa competitivo</h3>
+          <p>Mercado Pago, Modo, Ualá, fintechs emergentes y bancos. Cómo se posiciona Payway y cuál es su ventaja diferencial.</p>
+          <div class="module-tags">
+            <span class="tag-chip">Competencia</span>
+            <span class="tag-chip">Posicionamiento</span>
+            <span class="tag-chip">Diferenciación</span>
+          </div>
+        </div>
+
+        <div class="module-card">
+          <div class="module-num">MÓDULO 04</div>
+          <div class="module-icon"><i class="ti ti-trending-up" aria-hidden="true"></i></div>
+          <h3>Tendencias que moldean la industria</h3>
+          <p>Open banking, pagos instantáneos, QR interoperable, billeteras digitales, IA aplicada a pagos y regulación BCRA.</p>
+          <div class="module-tags">
+            <span class="tag-chip">Open banking</span>
+            <span class="tag-chip">QR</span>
+            <span class="tag-chip">IA en pagos</span>
+          </div>
+        </div>
+
+        <div class="module-card">
+          <div class="module-num">MÓDULO 05</div>
+          <div class="module-icon"><i class="ti ti-telescope" aria-hidden="true"></i></div>
+          <h3>Visión y estrategia de Payway</h3>
+          <p>Hacia dónde va el negocio, qué apuesta hace la compañía y cómo cada área contribuye a ese norte estratégico.</p>
+          <div class="module-tags">
+            <span class="tag-chip">Estrategia</span>
+            <span class="tag-chip">Roadmap</span>
+            <span class="tag-chip">Cultura</span>
+          </div>
+        </div>
+
+        <div class="module-card bonus">
+          <div class="module-num">BONUS</div>
+          <div class="module-icon"><i class="ti ti-sparkles" aria-hidden="true"></i></div>
+          <h3>Análisis de tendencias de industria</h3>
+          <p>Un informe semestral sobre el estado del sector fintech/payments para mantener el book siempre actualizado.</p>
+          <div class="module-tags">
+            <span class="tag-chip" style="border-color: #B5D4F4; color: #185FA5; background: #E6F1FB;">Continuidad</span>
+            <span class="tag-chip" style="border-color: #B5D4F4; color: #185FA5; background: #E6F1FB;">Actualización</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="timeline-section" id="proceso">
+    <div class="container">
+      <div class="timeline-wrap">
+        <div>
+          <p class="section-label">Cómo lo construimos</p>
+          <h2 class="section-heading">Proceso en<br>4 semanas</h2>
+          <p class="section-sub" style="margin-bottom: 40px;">Un proceso ágil y colaborativo con el equipo de Payway para garantizar que el contenido sea relevante, preciso y útil.</p>
+
+          <div class="tl">
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-week">Semana 1</div>
+              <h4>Diagnóstico y cocreación</h4>
+              <p>Entrevistas con referentes de negocio para mapear qué contexto es clave transmitir y cuáles son las preguntas que nadie explica al ingresar.</p>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-week">Semana 2–3</div>
+              <h4>Desarrollo del contenido</h4>
+              <p>Redacción de los 5 módulos con lenguaje claro, datos del mercado local y referencias de industria como Stripe, Nubank y Mercado Pago.</p>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-week">Semana 4</div>
+              <h4>Diseño y entrega</h4>
+              <p>Formato visual alineado a la identidad de Payway. Entrega en PDF interactivo y versión web. Revisión con el equipo Talent.</p>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-week">Continuidad</div>
+              <h4>Actualización periódica</h4>
+              <p>El book está vivo. Cadencia semestral de actualización para que el contenido refleje siempre el estado real del mercado.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="why-box">
+          <h3>¿Por qué este formato funciona?</h3>
+          <p>
+            Empresas como Stripe, Revolut y Nubank usan materiales similares —llamados "Industry Immersion" o "Business Onboarding"— para que sus equipos entiendan el negocio más rápido, colaboren mejor y tomen decisiones con contexto.
+          </p>
+          <p>
+            No es un lujo. Es una ventaja competitiva interna que reduce el tiempo hasta que una persona nueva puede contribuir con impacto real.
+          </p>
+          <div class="ref-logos">
+            <span class="ref-logo">Stripe</span>
+            <span class="ref-logo">Revolut</span>
+            <span class="ref-logo">Nubank</span>
+            <span class="ref-logo">Mercado Pago</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contacto">
+    <div class="container" style="position: relative; z-index: 1;">
+      <h2>¿Arrancamos con el<br><em>primer módulo?</em></h2>
+      <p>El equipo de Talent está listo para dar el primer paso.<br>El contexto que Payway necesita, desde el día uno.</p>
+      <div class="cta-btns">
+        <a href="mailto:talent@payway.com.ar" class="btn btn-green">
+          <i class="ti ti-mail" aria-hidden="true"></i>
+          Escribir al equipo
+        </a>
+        <a href="#modulos" class="btn btn-outline">
+          <i class="ti ti-arrow-up" aria-hidden="true"></i>
+          Ver módulos
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>
+        Elaborado por el equipo de Talent
+        <span>·</span>
+        Payway Business &amp; Market Onboarding 2026
+        <span>·</span>
+        indezpayway
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
